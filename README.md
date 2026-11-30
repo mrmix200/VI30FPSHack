@@ -37,7 +37,7 @@ Tested on a Ryzen 7 5700X + RTX 5060 8 GB + 24 GB RAM, Series S profile: ~11 rea
 ## How to use
 
 1. Download **`Mandy-Smooth-Lite.zip`** from [Releases](../../releases) (or **Code > Download ZIP**) and extract it.
-2. Double-click **`Install-Mandy-Smooth-Lite.cmd`**. A window opens and shows what it found: your card, the programs, the game folder and your frame rate.
+2. Double-click **`Install-Mandy-Smooth-Lite.cmd`**. A window opens and shows what it found: your card, the programs, the game folder and your frame rate. It speaks **English or Portuguese** (it follows your Windows language; switch it in the top-right corner).
 3. Check the folders and click **Install**. It:
    - downloads Mandy from the **official** repository and the DLSS files from NVIDIA's GitHub (through Mandy's own script);
    - builds Mandy on your PC;
@@ -45,7 +45,7 @@ Tested on a Ryzen 7 5700X + RTX 5060 8 GB + 24 GB RAM, Series S profile: ~11 rea
 4. Start the game with that shortcut. The first start takes a while: Mandy builds its shaders and the screen may stay black at first. Judge it from the second session on.
 5. **After playing 5–10 minutes**, open the installer again and click **Recalibrate the shortcut only**. It measures your real frame rate and fixes the numbers.
 
-Terminal use: `Install-Mandy-Smooth-Lite.cmd -Terminal` (asks questions) or `-Calibrate`. Options: `-MandyDir`, `-GameDir`, `-Fps <n>`, `-Gen <0|2|3|4>`, `-NoLightGraphics`, `-Update`, `-NoUpdate`, `-NoBuild`, `-NoPrompt`.
+Terminal use: `Install-Mandy-Smooth-Lite.cmd -Terminal` (asks questions) or `-Calibrate`. Options: `-Lang <en|pt>`, `-MandyDir`, `-GameDir`, `-Fps <n>`, `-Gen <0|2|3|4>`, `-NoLightGraphics`, `-Update`, `-NoUpdate`, `-NoBuild`, `-NoPrompt`.
 
 ## What the installer does NOT do
 
@@ -82,4 +82,14 @@ The installer, this README and the images are under the [MIT](LICENSE) license. 
 
 ### Português
 
-Instalador que deixa o GTA VI no Mandy muito mais fluido: geração de quadros, Reflex com ritmo uniforme, fim da câmera lenta e gráficos mais leves. Baixe o zip em [Releases](../../releases), extraia, dê dois cliques em `Install-Mandy-Smooth-Lite.cmd` e clique em **Install**. Depois de jogar 5–10 minutos, abra de novo e clique em **Recalibrate the shortcut only**. O FPS real não aumenta; a sensação de fluidez, sim.
+![Janela do instalador](imagens/installer-window-pt.png)
+
+Instalador que deixa o GTA VI no Mandy muito mais fluido: geração de quadros, Reflex com ritmo uniforme, fim da câmera lenta e gráficos mais leves. O FPS real não aumenta; a sensação de fluidez, sim.
+
+1. Baixe o zip em [Releases](../../releases) e extraia.
+2. Dê dois cliques em `Install-Mandy-Smooth-Lite.cmd`. A janela abre em português num Windows em português (dá para trocar o idioma no canto de cima).
+3. Confira as pastas e clique em **Instalar**. Ele baixa o Mandy oficial, compila no seu PC e cria o atalho `Play-Mandy-Smooth-Lite.cmd` na pasta do jogo.
+4. Abra o jogo pelo atalho. A primeira vez demora (o Mandy monta os shaders).
+5. Depois de jogar 5–10 minutos, abra o instalador de novo e clique em **Só recalibrar o atalho**.
+
+Requisitos: a sua cópia do jogo (Xbox Series, versão 1.0.2.1), Windows 11 e placa NVIDIA RTX 40 ou 50. Não troque a geração de quadros no F1 durante o jogo.
