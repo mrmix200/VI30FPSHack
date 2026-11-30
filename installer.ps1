@@ -270,6 +270,9 @@ $opts = @()
 if ($Gen -gt 0) { $opts += "LEONIDA_FRAME_GEN='$Gen'"; $opts += "LEONIDA_FG_LIMIT_FPS='$limit'" }
 if ($step) { $opts += "LEONIDA_SIM_MAX_STEP_MS='$step'" }
 if ($light) { $opts += "LEONIDA_TITLE_GRAPHICS='performance'" }
+# Never freeze waiting for a shader that is not compiled yet (Mandy's default waits up to 10 s per frame):
+# the object shows up a moment later instead. / Nao trava esperando um shader que ainda nao ficou pronto.
+$opts += "LEONIDA_PIPELINE_WAIT_MS='0'"
 $more = if ($opts) { ' -More @{' + ($opts -join ';') + '}' } else { '' }
 $play = Join-Path $MandyDir 'scripts\play-d3d12.ps1'
 $q = { param($p) $p -replace "'", "''" }
@@ -289,8 +292,11 @@ $dest = if ($Output) { $Output } else { $GameDir }
 New-Item -ItemType Directory -Force $dest | Out-Null
 $file = Join-Path $dest 'Play-Mandy-Smooth-Lite.cmd'
 [IO.File]::WriteAllText($file, $cmd + "`r`n", [Text.Encoding]::ASCII)
-New-Item -ItemType Directory -Force $cfgDir | Out-Null
-@{ MandyDir = $MandyDir; GameDir = $GameDir; Gen = $Gen; Fps = $real; LightGraphics = $light } | ConvertTo-Json | Set-Content $cfgFile -Encoding UTF8
+if (-not $Output) {
+    # A test run with -Output does not replace what the real install remembers.
+    New-Item -ItemType Directory -Force $cfgDir | Out-Null
+    @{ MandyDir = $MandyDir; GameDir = $GameDir; Gen = $Gen; Fps = $real; LightGraphics = $light } | ConvertTo-Json | Set-Content $cfgFile -Encoding UTF8
+}
 
 Step (T 'Done' 'Pronto')
 Ok ((T 'Shortcut created: ' 'Atalho criado: ') + $file)
