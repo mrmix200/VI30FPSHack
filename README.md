@@ -82,3 +82,7 @@ Se preferir montar o atalho na mão, use a tabela e o modelo abaixo.
 ## Créditos
 
 Todo o trabalho de emulação é do [Mandy (ProjectLeonida)](https://github.com/ProjectLeonida/mandy) e dos projetos de onde ele vem. Este repositório só junta e calcula opções que o Mandy já oferece. Nenhum arquivo do jogo é incluído ou indicado aqui.
+
+## Licença
+
+O instalador, o README e as imagens deste repositório estão sob a licença [MIT](LICENSE). O Mandy, que o instalador baixa e compila, tem a licença dele (GPL-3.0).
