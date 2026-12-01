@@ -34,6 +34,10 @@ Frame generation · even Reflex pacing · no more slow motion · lighter graphic
 
 Tested on a Ryzen 7 5700X + RTX 5060 8 GB + 24 GB RAM, Series S profile: ~11 real FPS, ~44 on screen.
 
+> [!WARNING]
+> **Side effect: physics glitches.** The real-time speed fix lets the world move 100–200 ms in one frame instead of the 33 ms the game was made for. Big steps confuse the physics: **boats can fly into the air**, vehicles can bounce or clip through things, and objects can jump. It is the price of no slow motion.
+> To reduce it, use a smaller step (`STEP=100` is the lowest). To remove it, set `STEP=0` (the slow motion comes back). With the installer: edit the `LEONIDA_SIM_MAX_STEP_MS` value in `Play-Mandy-Smooth-Lite.cmd`.
+
 ## Requirements
 
 - **Your own copy** of the game: the Xbox Series package, **version 1.0.2.1** (the folder with `game_scarlett_master.exe`).
@@ -81,6 +85,7 @@ For people who already run Mandy (including `d3d12\Get-NVIDIA-DLSS.cmd` for fram
 - **Small stutters now and then:** almost always full video memory. Close your browser and Discord before playing.
 - **Controls feel delayed:** that is frame generation itself, which holds one real frame to create the ones in between.
 - **First sessions stutter:** shaders are still being compiled; it gets smooth after 1–2 sessions.
+- **Boats flying, vehicles bouncing, physics glitches:** side effect of the real-time speed fix (see the warning above). Lower `STEP` to 100, or set it to `0` to turn the fix off.
 
 ## Is it safe?
 
@@ -111,3 +116,7 @@ Deixa o GTA VI no Mandy **muito mais fluido** em PCs medianos: geração de quad
 **Atalho manual (para quem já tem o Mandy):** coloque o [`Play-Mandy-Smooth-Lite.cmd`](Play-Mandy-Smooth-Lite.cmd) na pasta do jogo, abra no Bloco de Notas e ajuste `MANDY`, `GEN`, `LIMIT` e `STEP` pela tabela acima (**LIMIT = FPS real × GEN**; na dúvida, arredonde o FPS para baixo).
 
 Requisitos: a sua cópia do jogo (Xbox Series, v1.0.2.1), Windows 11 e placa NVIDIA RTX 40 ou 50. Não troque a geração de quadros no F1 durante o jogo. Se o jogo fechar depois da intro, deixe o upscale do F1 em "padrão (game)".
+
+> [!WARNING]
+> **Efeito colateral: bugs na física.** A correção da câmera lenta deixa o mundo avançar 100–200 ms num quadro só, em vez dos 33 ms para que o jogo foi feito. Saltos grandes confundem a física: **barcos podem sair voando**, carros podem quicar ou atravessar coisas e objetos podem dar pulos. É o preço de não ter câmera lenta.
+> Para diminuir, use um `STEP` menor (100 é o mínimo). Para tirar, coloque `STEP=0` (a câmera lenta volta). No atalho do instalador, mude o valor de `LEONIDA_SIM_MAX_STEP_MS` no `Play-Mandy-Smooth-Lite.cmd`.
