@@ -7,7 +7,7 @@ Frame generation · even Reflex pacing · no more slow motion · lighter graphic
 
 [**⬇ Download the installer**](../../releases/latest) · [Manual shortcut](#manual-shortcut) · [Português](#português)
 
-![Smooth-Lite](imagens/1-capa.png)
+![Mandy Smooth-Lite](imagens/banner.png)
 
 </div>
 
